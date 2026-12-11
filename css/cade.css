@@ -1,0 +1,29 @@
+.page-cade .portfolio-hero-grid { grid-template-columns: 1fr; gap: 24px; }
+.page-cade .portfolio-hero h1 { font-size: clamp(2.55rem, 6.2vw, 5.4rem); max-width: 16ch; }
+.page-cade .portfolio-intro { max-width: 66ch; }
+.cade-section { padding-block: clamp(36px, 6vw, 78px); border-top: 1px solid var(--rule); }
+.cade-tint { background: var(--paper-light); }
+.cade-section h2 { font-size: clamp(2.15rem, 4.6vw, 3.7rem); line-height: 1.08; margin-block: 12px 20px; }
+.cade-lead { max-width: 68ch; color: var(--ink-soft); }
+.cade-figure { margin: 30px 0 0; }
+.cade-figure figcaption { margin-top: 12px; color: var(--muted); font-size: .84rem; }
+.cade-flow { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.cade-flow li { counter-increment: step; padding: 16px 18px; border: 1px solid var(--rule-strong); background: var(--paper); }
+.cade-flow li::before { content: counter(step, decimal-leading-zero); display: block; color: var(--blue-dark); font-weight: 700; font-size: .78rem; padding-bottom: 8px; }
+.cade-flow strong, .cade-flow span, .cade-layers strong, .cade-layers span { display: block; }
+.cade-flow span, .cade-layers span { color: var(--ink-soft); margin-top: 6px; font-size: .9rem; }
+.cade-flow .cade-gate { border-top: 3px solid var(--blue); }
+.cade-layers { margin: 0; border-top: 1px solid var(--rule-strong); }
+.cade-layers div { display: grid; grid-template-columns: minmax(0, .58fr) minmax(0, 1.42fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.cade-layers dt { color: var(--blue-dark); font-weight: 700; }
+.cade-layers dd { margin: 0; }
+.cade-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 36px; }
+.cade-columns article { border-top: 1px solid var(--rule); padding-top: 14px; }
+.cade-columns h3 { font-size: 1.5rem; margin-bottom: 10px; }
+.cade-columns p { color: var(--ink-soft); }
+.cade-back { margin-top: 28px; }
+@media (max-width: 850px) { .cade-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) {
+  .cade-flow, .cade-columns, .cade-layers div { grid-template-columns: 1fr; }
+  .cade-layers div { gap: 6px; }
+}

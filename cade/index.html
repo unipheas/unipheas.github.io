@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add("js");</script>
+  <title>Continuous Automated Development Environment (CADE) | Unipheas</title>
+  <meta name="description" content="A reference architecture for supervised software delivery, from issue intake and an AI-assisted pull request to tests, human approval, release, and monitoring.">
+  <meta name="theme-color" content="#f4f1e8">
+  <link rel="canonical" href="https://unipheas.github.io/cade/">
+  <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+  <link rel="preload" href="../fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:title" content="Continuous Automated Development Environment (CADE) | Unipheas">
+  <meta property="og:description" content="A reference architecture for supervised software delivery, from issue intake and an AI-assisted pull request to tests, human approval, release, and monitoring.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://unipheas.github.io/cade/">
+  <meta property="og:site_name" content="Unipheas">
+  <meta name="twitter:card" content="summary">
+  <meta name="author" content="Brian Phillips">
+  <link rel="stylesheet" href="../css/style.css?v=17">
+  <link rel="stylesheet" href="../css/portfolio.css?v=2">
+  <link rel="stylesheet" href="../css/cade.css?v=1">
+</head>
+<body class="page-cade"><a class="skip-link" href="#main">Skip to main content</a><header class="site-header" data-header>
+    <div class="nav-shell">
+      <a class="site-identity" href="../index.html"><span class="identity-mark">U</span><span class="identity-copy"><strong>Unipheas</strong><span>Brian Phillips · Independent consultant</span></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-menu-toggle><span class="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation" data-menu><a href="../index.html#services">Services</a><a href="../ai-for-business.html">AI engineering</a><a href="../approach.html">Fees &amp; approach</a><a href="../portfolio/">Portfolio</a><a href="./" aria-current="page">CADE</a><a href="../about.html">About</a><a href="../contact.html" class="nav-contact">Discuss your project</a></nav>
+    </div>
+  </header><main id="main" tabindex="-1">
+<section class="portfolio-hero page-shell" aria-labelledby="cade-title">
+  <p class="portfolio-eyebrow">Brian Phillips / Engineering systems</p>
+  <div class="portfolio-hero-grid">
+    <h1 id="cade-title">Continuous Automated<br> Development Environment</h1>
+    <div class="portfolio-intro">
+      <p>I coined <strong>CADE</strong> for the development system I built to take a product change or error report from intake through implementation, tests, and release. An agent can prepare the work. A person is still responsible for what ships.</p>
+      <p><a href="../portfolio/#lets-ride">See the Let’s Ride case study <span aria-hidden="true">↗</span></a></p>
+    </div>
+  </div>
+  <nav class="work-index" aria-label="CADE sections">
+    <a href="#workflow">Workflow <span aria-hidden="true">↓</span></a>
+    <a href="#architecture">Architecture <span aria-hidden="true">↓</span></a>
+    <a href="#controls">Release controls <span aria-hidden="true">↓</span></a>
+    <a href="#example">Let’s Ride example <span aria-hidden="true">↓</span></a>
+  </nav>
+</section>
+
+<section class="cade-section cade-tint" id="workflow" aria-labelledby="workflow-title">
+  <div class="page-shell">
+    <p class="portfolio-eyebrow">01 / The delivery loop</p>
+    <h2 id="workflow-title">From an issue to a release</h2>
+    <p class="cade-lead">A new issue, a requested change, or a monitoring alert starts the loop. The system checks scope before it assigns work. If a check fails, the change goes back for revision or to a person for a decision.</p>
+    <figure class="cade-figure">
+      <ol class="cade-flow">
+        <li><strong>Intake &amp; triage</strong><span>Record the issue, scope, and acceptance criteria.</span></li>
+        <li><strong>Plan &amp; implement</strong><span>Prepare a patch and tests in an isolated branch.</span></li>
+        <li><strong>Verify</strong><span>Open a pull request with checks and test results.</span></li>
+        <li class="cade-gate"><strong>Human review</strong><span>Review the diff and evidence before merge.</span></li>
+        <li class="cade-gate"><strong>Approve release</strong><span>Check the staging build; approve production separately.</span></li>
+        <li><strong>Monitor</strong><span>Run smoke checks and feed new issues back into intake.</span></li>
+      </ol>
+      <figcaption>Delivery loop. A passing build is evidence for review, not permission to release.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="cade-section page-shell" id="architecture" aria-labelledby="architecture-title">
+  <p class="portfolio-eyebrow">02 / Reference architecture</p>
+  <h2 id="architecture-title">Who owns each decision?</h2>
+  <p class="cade-lead">This is the reference design from my architecture specification, not a diagram of a client’s private systems. The key choice is that the workflow owns its state. An agent does a bounded task and returns a result; it doesn’t decide what happens next.</p>
+  <figure class="cade-figure">
+    <dl class="cade-layers">
+      <div><dt>01 · Record of work</dt><dd><strong>GitHub issues and pull requests</strong><span>Keep scope, changes, evidence, and reviews in one place. Events start or resume a run.</span></dd></div>
+      <div><dt>02 · Workflow control</dt><dd><strong>GitHub App and orchestrator</strong><span>Receive events, check eligibility, assign work, track state, and enforce retry and budget limits.</span></dd></div>
+      <div><dt>03 · Execution and evidence</dt><dd><strong>Scoped workers and build runners</strong><span>Plan, implement, review, and test. Return the diff, check results, and unresolved risks.</span></dd></div>
+      <div><dt>04 · Release and feedback</dt><dd><strong>Protected branches, approval, and monitoring</strong><span>Required checks and reviewers gate merge. Staging and production use separate permissions. Monitoring starts the next loop.</span></dd></div>
+    </dl>
+    <figcaption>System responsibilities, from the record of work through the feedback loop.</figcaption>
+  </figure>
+</section>
+
+<section class="cade-section cade-tint" id="controls" aria-labelledby="controls-title">
+  <div class="page-shell">
+    <p class="portfolio-eyebrow">03 / Release controls</p>
+    <h2 id="controls-title">Start with low-risk work</h2>
+    <div class="cade-columns">
+      <article><h3>Automate the repeatable steps</h3><p>Start with a narrow, reproducible bug, a copy change, or a routine update. Have the worker include what changed, why it changed, and how it verified the result. Keep its credentials limited to the job it needs to do.</p></article>
+      <article><h3>Keep high-risk decisions with people</h3><p>My recommended pilot requires a human review before merge. Changes involving identity, billing, security-sensitive code, migrations, or infrastructure stay outside automated intake. Start with internal distribution and do not give a worker unrestricted production access.</p></article>
+      <article><h3>Stop when the evidence is weak</h3><p>Escalate unclear requirements, repeated failures, and scope changes. An automated review can flag a problem, but a human decides whether a change is acceptable and whether to release it.</p></article>
+      <article><h3>Measure the cost of getting it right</h3><p>Track time to a reviewable pull request, reviewer time, and defects that reach production. If small fixes are faster but harder to review or more likely to break, the pilot hasn't earned a broader scope.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="cade-section page-shell" id="example" aria-labelledby="example-title">
+  <p class="portfolio-eyebrow">04 / In practice</p>
+  <h2 id="example-title">How I used it on Let’s Ride</h2>
+  <div class="cade-columns">
+    <article><h3>From Sentry to a pull request</h3><p>I connected incident reports to a workflow that can investigate a problem and prepare a proposed change. GitHub checks run builds and tests. The owner can inspect a mobile change in a simulator, and staging can deploy automatically. Production still requires approval.</p></article>
+    <article><h3>Verify what happens after release</h3><p>I paired the delivery process with post-release smoke testing and monitoring. I also set up weekly Amazon RDS backup restore checks so we could verify a backup would actually restore, not just that a backup job reported success.</p></article>
+  </div>
+  <p class="cade-back"><a class="text-action" href="../portfolio/#lets-ride">Back to the Let’s Ride case study <span aria-hidden="true">↗</span></a></p>
+</section>
+
+</main><footer class="site-footer"><div class="page-shell footer-layout"><div><strong>Unipheas</strong><span>Brian Phillips · AI engineering &amp; automation</span></div><nav aria-label="Footer navigation"><a href="../index.html#services">Services</a><a href="../ai-for-business.html">AI engineering</a><a href="../approach.html">Fees &amp; approach</a><a href="../portfolio/">Portfolio</a><a href="./" aria-current="page">CADE</a><a href="../about.html">About</a><a href="../mobile-app-development.html">Mobile expertise</a><a href="../engineering-rescue-audit.html">Software audit</a><a href="../contact.html">Contact</a><a href="../Privacy_Policy.html">Privacy</a></nav><p>© 2026 Brian Phillips</p></div></footer><script src="../js/site.js?v=12" defer></script></body></html>
