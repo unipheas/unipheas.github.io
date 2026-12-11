@@ -5,28 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>document.documentElement.classList.add("js");</script>
   <title>Continuous Automated Development Environment (CADE) | Unipheas</title>
-  <meta name="description" content="How CADE turns issues into reviewable changes: six diagrams, release safeguards, and how I rebuilt the Let’s Ride app and handed control of delivery back to its owner.">
+  <meta name="description" content="Explore Brian Phillips’s CADE workflow, six architecture diagrams, human release safeguards, and the delivery handoff at Let’s Ride.">
   <meta name="theme-color" content="#f4f1e8">
-  <link rel="canonical" href="https://unipheas.github.io/cade/">
+
   <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
   <link rel="preload" href="../fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:title" content="Continuous Automated Development Environment (CADE) | Unipheas">
-  <meta property="og:description" content="How CADE turns issues into reviewable changes: six diagrams, release safeguards, and how I rebuilt the Let’s Ride app and handed control of delivery back to its owner.">
+  <meta property="og:description" content="Explore Brian Phillips’s CADE workflow, six architecture diagrams, human release safeguards, and the delivery handoff at Let’s Ride.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://unipheas.github.io/cade/">
   <meta property="og:site_name" content="Unipheas">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="author" content="Brian Phillips">
   <link rel="stylesheet" href="../css/style.css?v=17">
   <link rel="stylesheet" href="../css/portfolio.css?v=2">
   <link rel="stylesheet" href="../css/cade.css?v=2">
+<link rel="stylesheet" href="../css/consulting.css?v=1">
+<link rel="canonical" href="https://unipheas.github.io/cade/">
+<meta property="og:image" content="https://unipheas.github.io/img/share/unipheas-preview.png">
+<meta property="og:image:alt" content="Unipheas: Brian Phillips, Fractional CTO and hands-on engineering">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://unipheas.github.io/about.html#brian", "name": "Brian Phillips", "url": "https://unipheas.github.io/about.html", "jobTitle": "Fractional CTO and mobile engineering leader", "sameAs": ["https://github.com/unipheas"]}, {"@type": "Organization", "@id": "https://unipheas.github.io/#unipheas", "name": "Unipheas", "url": "https://unipheas.github.io/", "founder": {"@id": "https://unipheas.github.io/about.html#brian"}}, {"@type": "WebSite", "@id": "https://unipheas.github.io/#website", "name": "Unipheas", "url": "https://unipheas.github.io/", "publisher": {"@id": "https://unipheas.github.io/#unipheas"}}, {"@type": "Article", "@id": "https://unipheas.github.io/cade/#page", "name": "Continuous Automated Development Environment (CADE) | Unipheas", "description": "Explore Brian Phillips’s CADE workflow, six architecture diagrams, human release safeguards, and the delivery handoff at Let’s Ride.", "url": "https://unipheas.github.io/cade/", "isPartOf": {"@id": "https://unipheas.github.io/#website"}, "author": {"@id": "https://unipheas.github.io/about.html#brian"}, "headline": "Continuous Automated Development Environment (CADE) | Unipheas", "mainEntityOfPage": "https://unipheas.github.io/cade/", "publisher": {"@id": "https://unipheas.github.io/#unipheas"}, "image": ["https://unipheas.github.io/img/share/unipheas-preview.png"]}]}</script>
+<meta name="twitter:image" content="https://unipheas.github.io/img/share/unipheas-preview.png">
 </head>
 <body class="page-cade"><a class="skip-link" href="#main">Skip to main content</a><header class="site-header" data-header>
     <div class="nav-shell">
-      <a class="site-identity" href="../index.html"><span class="identity-mark">U</span><span class="identity-copy"><strong>Unipheas</strong><span>Brian Phillips · Independent consultant</span></span></a>
+      <a class="site-identity" href="../"><span class="identity-mark">U</span><span class="identity-copy"><strong>Unipheas</strong><span>Brian Phillips · Fractional CTO &amp; Engineer</span></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-menu-toggle><span class="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
-      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation" data-menu><a href="../index.html#services">Services</a><a href="../ai-for-business.html">AI engineering</a><a href="../approach.html">Fees &amp; approach</a><a href="../portfolio/">Portfolio</a><a href="./" aria-current="page">CADE</a><a href="../about.html">About</a><a href="../contact.html" class="nav-contact">Discuss your project</a></nav>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation" data-menu><a href="../fractional-cto.html">Fractional CTO</a><a href="../ai-for-business.html">AI engineering</a><a href="../portfolio/">Portfolio</a><a href="../cade/" aria-current="page">CADE</a><a href="../approach.html">Fees &amp; approach</a><a href="../about.html">About</a><a href="../contact.html" class="nav-contact">Discuss your project</a></nav>
     </div>
   </header><main id="main" tabindex="-1">
 <section class="portfolio-hero page-shell" aria-labelledby="cade-title">
@@ -38,7 +46,7 @@
       <p>The reference design below explains how I’d put that system together. The Let’s Ride case study shows how I used those ideas to help rebuild an app and give the owner control of how it was developed, released, and operated.</p>
     </div>
   </div>
-  <nav class="work-index" aria-label="CADE sections">
+  <div class="page-shell rb-cade-callout"><a class="text-action" href="#example">See the Let’s Ride implementation <span aria-hidden="true">↓</span></a> <a class="text-action" href="../contact.html">Discuss an engineering workflow <span aria-hidden="true">↗</span></a></div><nav class="work-index" aria-label="CADE sections">
     <a href="#workflow">Delivery loop <span aria-hidden="true">↓</span></a>
     <a href="#architecture">Architecture <span aria-hidden="true">↓</span></a>
     <a href="#decision-path">Decisions &amp; failure <span aria-hidden="true">↓</span></a>
@@ -178,4 +186,4 @@
     <nav class="cade-references" aria-label="Technical references"><strong>Technical references</strong><ul><li><a href="https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks">GitHub webhook delivery</a></li><li><a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches">GitHub protected branches</a></li><li><a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_RestoreFromSnapshot.html">Amazon RDS snapshot restores</a></li></ul></nav>
   </div>
 </section>
-</main><footer class="site-footer"><div class="page-shell footer-layout"><div><strong>Unipheas</strong><span>Brian Phillips · AI engineering &amp; automation</span></div><nav aria-label="Footer navigation"><a href="../index.html#services">Services</a><a href="../ai-for-business.html">AI engineering</a><a href="../approach.html">Fees &amp; approach</a><a href="../portfolio/">Portfolio</a><a href="./" aria-current="page">CADE</a><a href="../about.html">About</a><a href="../mobile-app-development.html">Mobile expertise</a><a href="../engineering-rescue-audit.html">Software audit</a><a href="../contact.html">Contact</a><a href="../Privacy_Policy.html">Privacy</a></nav><p>© 2026 Brian Phillips</p></div></footer><script src="../js/site.js?v=12" defer></script></body></html>
+</main><footer class="site-footer"><div class="page-shell footer-layout"><div><strong>Unipheas</strong><span>Brian Phillips · Fractional CTO &amp; Engineer</span></div><nav aria-label="Footer navigation"><a href="../#services">Services</a><a href="../ai-for-business.html">AI engineering</a><a href="../approach.html">Fees &amp; approach</a><a href="../portfolio/">Portfolio</a><a href="./" aria-current="page">CADE</a><a href="../about.html">About</a><a href="../mobile-app-development.html">Mobile expertise</a><a href="../engineering-rescue-audit.html">Software audit</a><a href="../contact.html">Contact</a><a href="../Privacy_Policy.html">Privacy</a></nav><p>© 2026 Brian Phillips</p></div></footer><script src="../js/site.js?v=12" defer></script></body></html>

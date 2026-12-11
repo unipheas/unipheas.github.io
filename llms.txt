@@ -1,24 +1,25 @@
 # Unipheas — Brian Phillips
 
-> Independent software and AI engineering consulting for companies with an active product, technical sponsor, and defined delivery needs.
+> Hands-on fractional CTO and software engineering for product teams: vendor transitions, mobile delivery, cloud platforms, and supervised AI-assisted engineering.
 
-Brian Phillips has more than 15 years across mobile, full-stack development, and software systems. Clients work directly with Brian. Services include AI development workflows, delivery automation, mobile engineering, software audits, and ongoing technical partnerships.
+Brian works directly with founders and engineering leaders. Client work, employment, independent products and open-source contributions are identified separately. The sample audit finding is fictional. The CADE worked incident is synthetic; the implementation and owner handoff are described separately.
 
-## Fees (USD)
-- General consulting: $350/hour, with scope and expected effort agreed.
-- Engineering Rescue Audit: $12,500 fixed for agreed scope, planned over 2–3 weeks after access is ready. Findings and a 90-day roadmap; implementation excluded.
-- Foundation implementation: $45,000–$75,000 planning range; final scope and fee quoted.
-- Ongoing partnership: $4,000–$8,000/month planning range; capacity and support boundaries defined in writing. Not unlimited or 24/7 coverage.
+## Engagements
+- Engineering Rescue Audit: $12,500 fixed for agreed scope, planned over 2–3 weeks once access is ready.
+- General consulting: $350/hour. Implementation and ongoing partnership ranges are planning figures; see the engagement page.
 
-## Authoritative pages
-- [Software and AI engineering consulting](https://unipheas.github.io/): Brian Phillips helps companies improve software delivery, implement AI development workflows, and resolve technical risk. Senior consulting at $350/hour.
-- [AI development and delivery automation](https://unipheas.github.io/ai-for-business.html): AI development consulting for engineering teams: agent workflows, repository context, automated testing, CI/CD, and production controls. Work with Brian Phillips.
-- [Engineering Rescue Audit](https://unipheas.github.io/engineering-rescue-audit.html): A $12,500 independent software audit of ownership, delivery, reliability, and costs. Documented findings and a 90-day roadmap, planned over 2–3 weeks.
-- [Consulting fees and engagements](https://unipheas.github.io/approach.html): Review consulting fees: $350/hour, a $12,500 software audit, implementation projects, and ongoing engineering partnerships. Clear scope and direct involvement.
-- [Brian Phillips](https://unipheas.github.io/about.html): Meet Brian Phillips, the engineer behind Unipheas. More than 15 years across mobile, full-stack development, and software systems. Direct, hands-on consulting.
-- [Contact Brian Phillips](https://unipheas.github.io/contact.html): Contact Brian Phillips about software audits, AI development workflows, mobile engineering, or ongoing technical support. Scope and fees agreed before work begins.
-- [Mobile engineering consulting](https://unipheas.github.io/mobile-app-development.html): Senior mobile engineering consulting across apps, backend services, testing, and release automation. Improve reliability and prepare a handoff your team can use.
-- [Software audit example](https://unipheas.github.io/sample-assessment.html): See a fictional software audit finding: evidence, business impact, unknowns, recommendations, and verification steps for a developer handoff. Not a client result.
-- [Privacy policy](https://unipheas.github.io/Privacy_Policy.html): How the Unipheas website and covered apps handle information, hosting, email inquiries, and technical request data. Contact Brian Phillips with privacy questions.
+## Public pages
+- [Fractional CTO & Hands-On Software Engineering](https://unipheas.github.io/): Brian Phillips helps product teams take over vendor-built software, improve mobile and cloud delivery, and adopt AI-assisted engineering with human release control.
+- [Hands-On Fractional CTO for Product Teams](https://unipheas.github.io/fractional-cto.html): Fractional CTO consulting from Brian Phillips: vendor transitions, mobile and cloud architecture, engineering leadership, delivery risk, and handoff.
+- [About Brian Phillips](https://unipheas.github.io/about.html): Meet Brian Phillips, a hands-on fractional CTO and mobile development manager with 15+ years across apps, backend systems, cloud infrastructure, and release engineering.
+- [Contact Brian Phillips](https://unipheas.github.io/contact.html): Email Brian Phillips about fractional CTO work, a software audit, mobile release engineering, or AI-assisted development. Work directly with Brian.
+- [Mobile App Engineering & Release Consulting](https://unipheas.github.io/mobile-app-development.html): Hands-on mobile development and release consulting for iOS, Android, and React Native. Unblock releases, strengthen backend compatibility, and prepare a reliable handoff.
+- [AI Engineering & Delivery Automation](https://unipheas.github.io/ai-for-business.html): Build AI-assisted engineering workflows that turn bounded tasks into reviewable changes, with automated testing, GitHub evidence, and human release approval.
+- [Engineering Rescue Audit](https://unipheas.github.io/engineering-rescue-audit.html): A $12,500 software audit for vendor transitions, stalled releases, and architecture decisions. Get evidence-backed findings and a prioritized 90-day plan.
+- [Consulting Engagements & Fees](https://unipheas.github.io/approach.html): Compare Unipheas engagements: a $12,500 Engineering Rescue Audit, implementation projects, fractional CTO support, and $350 hourly consulting.
+- [Sample Engineering Audit Finding: Vendor Handoff](https://unipheas.github.io/sample-assessment.html): A fictional software audit finding showing evidence, delivery risk, recommendations, and how to verify a successful mobile app handoff.
+- [Engineering Portfolio & Case Studies](https://unipheas.github.io/portfolio/): Selected client, employment, independent, and open-source work by Brian Phillips, including Let’s Ride, Tommy’s Car Wash Systems, SidePulse, and MAVSDK.
+- [Continuous Automated Development Environment (CADE)](https://unipheas.github.io/cade/): Explore Brian Phillips’s CADE workflow, six architecture diagrams, human release safeguards, and the delivery handoff at Let’s Ride.
+- [Website and App Privacy Policy](https://unipheas.github.io/Privacy_Policy.html): How the Unipheas website and covered apps handle technical request data, email inquiries, and application privacy.
 
-Sample assessments are explicitly fictional, not evidence of client results. No performance guarantees or compliance certifications are claimed. Contact: brian.phillips@unipheas.com.
+Contact: brian.phillips@unipheas.com.
