@@ -27,3 +27,42 @@
   .cade-flow, .cade-columns, .cade-layers div { grid-template-columns: 1fr; }
   .cade-layers div { gap: 6px; }
 }
+
+/* Each diagram is HTML so its labels remain readable at phone widths and in print. */
+.cade-figure + .cade-columns { margin-top: 30px; }
+.cade-flow.cade-release { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cade-map, .cade-decisions, .cade-timeline { max-width: 900px; margin: 0; padding: 0; }
+.cade-map, .cade-timeline { list-style: none; }
+.cade-map { display: grid; gap: 18px; }
+.cade-map li { position: relative; display: grid; gap: 4px; padding: 14px 18px; border: 1px solid var(--rule-strong); background: var(--paper-light); }
+.cade-map li:not(:last-child)::after { position: absolute; top: 100%; left: 26px; height: 18px; width: 2px; background: var(--rule-strong); content: ""; }
+.cade-map .cade-key { border-left: 3px solid var(--blue); }
+.cade-map .cade-label { font-size: .76rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--blue-dark); }
+.cade-map li > span:last-child, .cade-decisions dd, .cade-timeline li { color: var(--ink-soft); }
+.cade-decisions { border-top: 1px solid var(--rule-strong); }
+.cade-decisions div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--rule); }
+.cade-decisions dt { font-weight: 700; }
+.cade-decisions dd { margin: 0; }
+.cade-timeline { counter-reset: run; }
+.cade-timeline li { position: relative; counter-increment: run; padding: 14px 0 14px 45px; border-bottom: 1px solid var(--rule); }
+.cade-timeline li:first-child { border-top: 1px solid var(--rule); }
+.cade-timeline li::before { position: absolute; left: 0; top: 14px; content: counter(run, decimal-leading-zero); color: var(--blue-dark); font-weight: 700; }
+.cade-references { margin-top: 32px; }
+.cade-references ul { display: flex; flex-wrap: wrap; gap: 4px 24px; list-style: none; padding: 0; }
+.cade-references a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 650px) {
+  .cade-flow.cade-release, .cade-decisions div { grid-template-columns: 1fr; }
+  .cade-decisions div { gap: 4px; }
+}
+@media print {
+  .page-cade .site-header, .page-cade .site-footer, .page-cade .work-index, .page-cade .skip-link { display: none; }
+  .page-cade .portfolio-hero, .cade-section { padding-block: 16px; }
+  .cade-figure { margin-top: 16px; }
+  .cade-flow li, .cade-layers div, .cade-map li, .cade-decisions div, .cade-timeline li { break-inside: avoid; }
+  .cade-section h2 { break-after: avoid; }
+}
+@media screen and (min-width: 1000px) {
+  .page-cade .portfolio-hero-grid { grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 62px); align-items: end; }
+  .page-cade .portfolio-hero h1 { max-width: none; font-size: clamp(3.1rem, 4.6vw, 4.35rem); text-wrap: balance; }
+  .page-cade .portfolio-intro { max-width: 42ch; }
+}

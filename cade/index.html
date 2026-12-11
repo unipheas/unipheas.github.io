@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>document.documentElement.classList.add("js");</script>
   <title>Continuous Automated Development Environment (CADE) | Unipheas</title>
-  <meta name="description" content="A reference architecture for supervised software delivery, from issue intake and an AI-assisted pull request to tests, human approval, release, and monitoring.">
+  <meta name="description" content="How CADE turns issues into reviewable changes: six diagrams, release safeguards, and an anonymous React Native, Laravel, and AWS implementation example.">
   <meta name="theme-color" content="#f4f1e8">
   <link rel="canonical" href="https://unipheas.github.io/cade/">
   <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
   <link rel="preload" href="../fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:title" content="Continuous Automated Development Environment (CADE) | Unipheas">
-  <meta property="og:description" content="A reference architecture for supervised software delivery, from issue intake and an AI-assisted pull request to tests, human approval, release, and monitoring.">
+  <meta property="og:description" content="How CADE turns issues into reviewable changes: six diagrams, release safeguards, and an anonymous React Native, Laravel, and AWS implementation example.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://unipheas.github.io/cade/">
   <meta property="og:site_name" content="Unipheas">
@@ -20,7 +20,7 @@
   <meta name="author" content="Brian Phillips">
   <link rel="stylesheet" href="../css/style.css?v=17">
   <link rel="stylesheet" href="../css/portfolio.css?v=2">
-  <link rel="stylesheet" href="../css/cade.css?v=1">
+  <link rel="stylesheet" href="../css/cade.css?v=2">
 </head>
 <body class="page-cade"><a class="skip-link" href="#main">Skip to main content</a><header class="site-header" data-header>
     <div class="nav-shell">
@@ -32,75 +32,146 @@
 <section class="portfolio-hero page-shell" aria-labelledby="cade-title">
   <p class="portfolio-eyebrow">Brian Phillips / Engineering systems</p>
   <div class="portfolio-hero-grid">
-    <h1 id="cade-title">Continuous Automated<br> Development Environment</h1>
+    <h1 id="cade-title">Continuous Automated Development Environment</h1>
     <div class="portfolio-intro">
-      <p>I coined <strong>CADE</strong> for the development system I built to take a product change or error report from intake through implementation, tests, and release. An agent can prepare the work. A person is still responsible for what ships.</p>
-      <p><a href="../portfolio/#lets-ride">See the Let’s Ride case study <span aria-hidden="true">↗</span></a></p>
+      <p>I coined <strong>CADE</strong> for a system that turns a product request or monitoring alert into a change a person can review, test, and release. It gives a coding agent a bounded task and puts the work through the same checks as any other change.</p>
+      <p>The reference design below explains how I’d put that system together. The anonymous implementation example shows how I connected those ideas to an existing mobile product, its backend, and its cloud infrastructure.</p>
     </div>
   </div>
   <nav class="work-index" aria-label="CADE sections">
-    <a href="#workflow">Workflow <span aria-hidden="true">↓</span></a>
+    <a href="#workflow">Delivery loop <span aria-hidden="true">↓</span></a>
     <a href="#architecture">Architecture <span aria-hidden="true">↓</span></a>
-    <a href="#controls">Release controls <span aria-hidden="true">↓</span></a>
-    <a href="#example">Let’s Ride example <span aria-hidden="true">↓</span></a>
+    <a href="#decision-path">Decisions &amp; failure <span aria-hidden="true">↓</span></a>
+    <a href="#release">Release controls <span aria-hidden="true">↓</span></a>
+    <a href="#example">Implementation <span aria-hidden="true">↓</span></a>
+    <a href="#walkthrough">Worked example <span aria-hidden="true">↓</span></a>
+    <a href="#adoption">Starting small <span aria-hidden="true">↓</span></a>
   </nav>
 </section>
 
 <section class="cade-section cade-tint" id="workflow" aria-labelledby="workflow-title">
   <div class="page-shell">
     <p class="portfolio-eyebrow">01 / The delivery loop</p>
-    <h2 id="workflow-title">From an issue to a release</h2>
-    <p class="cade-lead">A new issue, a requested change, or a monitoring alert starts the loop. The system checks scope before it assigns work. If a check fails, the change goes back for revision or to a person for a decision.</p>
+    <h2 id="workflow-title">What happens between an issue and a release</h2>
+    <p class="cade-lead">A monitoring alert describes a symptom. A product request describes an outcome. Neither is ready to code until there’s a clear scope and a way to tell whether the work succeeded. The system makes that information explicit, then carries it into the pull request, checks, and release record.</p>
     <figure class="cade-figure">
-      <ol class="cade-flow">
-        <li><strong>Intake &amp; triage</strong><span>Record the issue, scope, and acceptance criteria.</span></li>
-        <li><strong>Plan &amp; implement</strong><span>Prepare a patch and tests in an isolated branch.</span></li>
-        <li><strong>Verify</strong><span>Open a pull request with checks and test results.</span></li>
-        <li class="cade-gate"><strong>Human review</strong><span>Review the diff and evidence before merge.</span></li>
-        <li class="cade-gate"><strong>Approve release</strong><span>Check the staging build; approve production separately.</span></li>
-        <li><strong>Monitor</strong><span>Run smoke checks and feed new issues back into intake.</span></li>
+      <ol class="cade-flow" role="list">
+        <li><strong>Intake &amp; triage</strong><span>Record an issue, the affected area, and how to verify success.</span></li>
+        <li><strong>Plan &amp; implement</strong><span>Give a worker one change. Keep its patch and tests on an isolated branch.</span></li>
+        <li><strong>Build &amp; verify</strong><span>Open a pull request. Attach the diff, checks, and any verification gaps.</span></li>
+        <li class="cade-gate"><strong>Review &amp; merge</strong><span>A person reviews the change. Required checks must pass.</span></li>
+        <li class="cade-gate"><strong>Stage &amp; promote</strong><span>Test the integrated build in staging. Approve production separately.</span></li>
+        <li><strong>Observe &amp; close</strong><span>Verify behavior, record the result, and route new findings back to intake.</span></li>
       </ol>
-      <figcaption>Delivery loop. A passing build is evidence for review, not permission to release.</figcaption>
+      <figcaption>Figure 1. The delivery loop. Each step leaves a record the next person can inspect.</figcaption>
     </figure>
+    <div class="cade-columns">
+      <article><h3>What the worker receives</h3><p>The issue, repository and branch, an allowed scope, acceptance criteria, and the relevant build and test instructions. For an alert, include a sanitized description of the observed behavior. Don’t hand a worker an entire production log when a small fixture will do.</p></article>
+      <article><h3>What the reviewer receives</h3><p>A pull request tied to the original issue, a summary of what changed and why, the checks actually run, and what still needs manual verification. Keep links to evidence on the pull request so nobody has to reconstruct the decision from a chat history.</p></article>
+    </div>
   </div>
 </section>
 
 <section class="cade-section page-shell" id="architecture" aria-labelledby="architecture-title">
   <p class="portfolio-eyebrow">02 / Reference architecture</p>
-  <h2 id="architecture-title">Who owns each decision?</h2>
-  <p class="cade-lead">This is the reference design from my architecture specification, not a diagram of a client’s private systems. The key choice is that the workflow owns its state. An agent does a bounded task and returns a result; it doesn’t decide what happens next.</p>
+  <h2 id="architecture-title">The workflow owns the state</h2>
+  <p class="cade-lead">The orchestrator is the service that records the current stage and decides which transitions are allowed. A worker can return a plan, a patch, or test evidence. It can’t decide that a failed check counts as a pass, grant itself more access, or move its own change into production.</p>
   <figure class="cade-figure">
-    <dl class="cade-layers">
-      <div><dt>01 · Record of work</dt><dd><strong>GitHub issues and pull requests</strong><span>Keep scope, changes, evidence, and reviews in one place. Events start or resume a run.</span></dd></div>
-      <div><dt>02 · Workflow control</dt><dd><strong>GitHub App and orchestrator</strong><span>Receive events, check eligibility, assign work, track state, and enforce retry and budget limits.</span></dd></div>
-      <div><dt>03 · Execution and evidence</dt><dd><strong>Scoped workers and build runners</strong><span>Plan, implement, review, and test. Return the diff, check results, and unresolved risks.</span></dd></div>
-      <div><dt>04 · Release and feedback</dt><dd><strong>Protected branches, approval, and monitoring</strong><span>Required checks and reviewers gate merge. Staging and production use separate permissions. Monitoring starts the next loop.</span></dd></div>
-    </dl>
-    <figcaption>System responsibilities, from the record of work through the feedback loop.</figcaption>
+    <ol class="cade-map" role="list">
+      <li><span class="cade-label">Events in</span><strong>Issue, product request, or alert</strong><span>Keep a link to the source and give each run a stable reference.</span></li>
+      <li><span class="cade-label">Receive &amp; record</span><strong>GitHub App and event receiver</strong><span>Validate events, discard duplicate deliveries, and record eligible work. Acknowledge delivery before starting a long job.</span></li>
+      <li class="cade-key"><span class="cade-label">Decide &amp; dispatch</span><strong>Orchestrator, state store, and queue</strong><span>Read repository policy, record the stage, assign a scoped job, and track retries, budget, and escalation.</span></li>
+      <li><span class="cade-label">Execute &amp; return</span><strong>Isolated workers and build runners</strong><span>Plan, implement, verify, or review. Return artifacts and checks to the pull request rather than passing control to another worker.</span></li>
+      <li class="cade-key"><span class="cade-label">Enforce &amp; observe</span><strong>Protected branches, approvals, and monitoring</strong><span>Enforce checks and review outside the agent. Record the deployed version and feed follow-up issues back into intake.</span></li>
+    </ol>
+    <figcaption>Figure 2. The reference architecture. Separate workflow decisions from code execution and production permissions.</figcaption>
+  </figure>
+  <div class="cade-columns">
+    <article><h3>Design for interruptions</h3><p>In the reference design, save the issue, stage, and relevant commit before dispatch. If a worker drops out, another can resume from the recorded state without starting the same job twice. A repeated event should update or reuse the existing work item rather than open another pull request.</p></article>
+    <article><h3>Give each stage its own access</h3><p>The implementation worker needs to propose a branch change. The verifier needs to run checks on that revision. The production release job uses a separate identity and only runs after approval. The system enforces those boundaries in permissions and branch rules, not just in a prompt.</p></article>
+  </div>
+</section>
+
+<section class="cade-section cade-tint" id="decision-path" aria-labelledby="decision-title">
+  <div class="page-shell">
+    <p class="portfolio-eyebrow">03 / Decision points</p>
+    <h2 id="decision-title">Where the system stops</h2>
+    <p class="cade-lead">Start with changes that are small, reproducible, and easy to back out. A well-defined bug or copy change makes a better first job than a data migration or a change to authentication or payments.</p>
+    <figure class="cade-figure">
+      <dl class="cade-decisions">
+        <div><dt>Out of scope or no reliable reproduction?</dt><dd><strong>Hand off to a person.</strong> Keep the issue and explain what’s missing. Don’t expand scope to make it pass.</dd></div>
+        <div><dt>Did a required check fail?</dt><dd><strong>Block the merge.</strong> Allow a bounded revision when the failure is understood; escalate repeat failures.</dd></div>
+        <div><dt>Did a reviewer ask for changes?</dt><dd><strong>Return to the branch.</strong> Record the new commit and rerun the checks affected by the change.</dd></div>
+        <div><dt>Staging looks good, but no production approval?</dt><dd><strong>Stay in staging.</strong> Keep the build and test evidence available to the release owner.</dd></div>
+        <div><dt>Did a post-release smoke test fail?</dt><dd><strong>Stop promotion and notify the owner.</strong> Use the release’s rollback or mitigation plan and verify recovery.</dd></div>
+      </dl>
+      <figcaption>Figure 3. Decision map. Failing a check changes the next step; it never becomes permission to skip the check.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="cade-section page-shell" id="release" aria-labelledby="release-title">
+  <p class="portfolio-eyebrow">04 / Release and recovery</p>
+  <h2 id="release-title">A merge and a rollout are two decisions</h2>
+  <p class="cade-lead">A review answers whether the change belongs in the codebase. A production approval answers whether the tested build should reach customers now. A staging build gives the release owner a chance to check the app and API together before making that second decision.</p>
+  <figure class="cade-figure">
+    <ol class="cade-flow cade-release" role="list">
+      <li><strong>Branch → protected main</strong><span>Required checks and a person’s code review gate the merge.</span></li>
+      <li><strong>Main → staging</strong><span>Build a traceable revision. Exercise integrated behavior and verify compatibility.</span></li>
+      <li class="cade-gate"><strong>Staging → production</strong><span>Approve the rollout, verify deployed behavior, and keep a recovery path ready.</span></li>
+    </ol>
+    <figcaption>Figure 4. Release gates. Keep the commit, build, environment, and approval linked in the release record.</figcaption>
+  </figure>
+  <div class="cade-columns">
+    <article><h3>Sequence mobile and backend releases</h3><p>If the app needs a new API, release a backward-compatible backend first and smoke-test it before rolling out the app. Installed apps can lag behind an App Store release, so older versions still need to work. Use a feature control where practical so a risky change can be disabled without waiting for a mobile update.</p></article>
+    <article><h3>Verify recovery separately</h3><p>A healthy build doesn’t prove a deploy worked, and a successful backup doesn’t prove it can be restored. Use post-release checks for the first question and isolated restore drills for the second. Record the evidence and make it clear who is responsible for the next step if either check fails.</p></article>
+  </div>
+</section>
+
+<section class="cade-section cade-tint" id="example" aria-labelledby="example-title">
+  <div class="page-shell">
+    <p class="portfolio-eyebrow">05 / Implementation example</p>
+    <h2 id="example-title">How I applied it to a mobile platform</h2>
+    <p class="cade-lead">I connected development to the running product across a React Native app, a Laravel API, and AWS. The table below describes the technology and practices used in that implementation. The reference architecture above describes the broader design; it isn’t a claim that every optional component was deployed.</p>
+    <figure class="cade-figure">
+      <dl class="cade-layers">
+        <div><dt>Mobile experience</dt><dd><strong>React Native and platform simulators</strong><span>The iOS and Android code shared a React Native foundation. Simulator feedback let the product owner see and review a proposed behavior without asking them to read a code diff.</span></dd></div>
+        <div><dt>Application boundary</dt><dd><strong>Laravel API</strong><span>The backend served the mobile app and web clients. Checking the contract between the app and API mattered because the two could release on different schedules.</span></dd></div>
+        <div><dt>Signal to engineering</dt><dd><strong>Sentry, GitHub, and automated builds</strong><span>Sentry provided incident signals. The workflow connected those signals to investigation and pull requests. GitHub held change history and automated build and test evidence.</span></dd></div>
+        <div><dt>Cloud and delivery</dt><dd><strong>Terraform, ECS on Fargate, CloudFront, and AWS WAF</strong><span>Terraform defined infrastructure as code. ECS on Fargate ran containerized services; CloudFront and AWS WAF supported web delivery and filtering at the edge. Staging could deploy automatically; production still required approval.</span></dd></div>
+        <div><dt>Data and operations</dt><dd><strong>Amazon RDS and restore checks</strong><span>I set up weekly restore verification to test whether an RDS backup could actually be restored. Release smoke tests and monitoring covered application behavior after a rollout.</span></dd></div>
+      </dl>
+      <figcaption>Figure 5. Technology used in the implementation, grouped by what each layer was responsible for.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="cade-section page-shell" id="walkthrough" aria-labelledby="example-run-title">
+  <p class="portfolio-eyebrow">06 / A worked example</p>
+  <h2 id="example-run-title">Follow one small bug through the system</h2>
+  <p class="cade-lead">This is a synthetic issue that illustrates the workflow, not a customer incident. Suppose an app displays a blank screen when the API validly returns an empty list. The expected behavior is an empty-state message, not an error or a loading spinner.</p>
+  <figure class="cade-figure">
+    <ol class="cade-timeline" role="list">
+      <li><strong>Frame the issue.</strong> A Sentry signal or support report leads to a GitHub issue. Record the affected screen and the expected behavior. Use a synthetic empty API response; customer records aren’t needed.</li>
+      <li><strong>Keep the patch narrow.</strong> Assign the app’s empty-state handling to a worker. Add an automated check covering empty and non-empty responses. If the evidence points to a backend contract change instead, stop and re-scope.</li>
+      <li><strong>Make the pull request reviewable.</strong> Attach the test results and a simulator capture showing the corrected screen. A reviewer can compare the result with the expected behavior before approving.</li>
+      <li><strong>Validate in staging.</strong> Check both the empty case and the normal case against the staged app and API. If staging fails, return to the issue instead of approving production.</li>
+      <li><strong>Approve, roll out, and watch.</strong> Record the approved build, verify the release with a smoke test, and watch for the symptom in later versions. If the behavior regresses, escalate and use the planned mitigation.</li>
+    </ol>
+    <figcaption>Figure 6. A sample run, from an observable symptom to a reviewed and monitored release.</figcaption>
   </figure>
 </section>
 
-<section class="cade-section cade-tint" id="controls" aria-labelledby="controls-title">
+<section class="cade-section cade-tint" id="adoption" aria-labelledby="adoption-title">
   <div class="page-shell">
-    <p class="portfolio-eyebrow">03 / Release controls</p>
-    <h2 id="controls-title">Start with low-risk work</h2>
+    <p class="portfolio-eyebrow">07 / First rollout</p>
+    <h2 id="adoption-title">Start with a workflow you can audit</h2>
+    <p class="cade-lead">Start with one repository and one kind of work. Require a person to approve every pull request in the pilot, and stop automated release at internal distribution. Add more scope after you can show that changes are reviewable and recoverable.</p>
     <div class="cade-columns">
-      <article><h3>Automate the repeatable steps</h3><p>Start with a narrow, reproducible bug, a copy change, or a routine update. Have the worker include what changed, why it changed, and how it verified the result. Keep its credentials limited to the job it needs to do.</p></article>
-      <article><h3>Keep high-risk decisions with people</h3><p>My recommended pilot requires a human review before merge. Changes involving identity, billing, security-sensitive code, migrations, or infrastructure stay outside automated intake. Start with internal distribution and do not give a worker unrestricted production access.</p></article>
-      <article><h3>Stop when the evidence is weak</h3><p>Escalate unclear requirements, repeated failures, and scope changes. An automated review can flag a problem, but a human decides whether a change is acceptable and whether to release it.</p></article>
-      <article><h3>Measure the cost of getting it right</h3><p>Track time to a reviewable pull request, reviewer time, and defects that reach production. If small fixes are faster but harder to review or more likely to break, the pilot hasn't earned a broader scope.</p></article>
+      <article><h3>Measure time on both sides</h3><p>Track time to a reviewable pull request and how long people spend reviewing or correcting it. A faster first draft isn’t useful if the reviewer has to redo the investigation.</p></article>
+      <article><h3>Measure quality after merge</h3><p>Track how often jobs need to be handed back, which defects reach staging or production, and whether the same evidence lets someone else diagnose a problem or undo the change.</p></article>
     </div>
+    <nav class="cade-references" aria-label="Technical references"><strong>Technical references</strong><ul><li><a href="https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks">GitHub webhook delivery</a></li><li><a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches">GitHub protected branches</a></li><li><a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_RestoreFromSnapshot.html">Amazon RDS snapshot restores</a></li></ul></nav>
   </div>
 </section>
-
-<section class="cade-section page-shell" id="example" aria-labelledby="example-title">
-  <p class="portfolio-eyebrow">04 / In practice</p>
-  <h2 id="example-title">How I used it on Let’s Ride</h2>
-  <div class="cade-columns">
-    <article><h3>From Sentry to a pull request</h3><p>I connected incident reports to a workflow that can investigate a problem and prepare a proposed change. GitHub checks run builds and tests. The owner can inspect a mobile change in a simulator, and staging can deploy automatically. Production still requires approval.</p></article>
-    <article><h3>Verify what happens after release</h3><p>I paired the delivery process with post-release smoke testing and monitoring. I also set up weekly Amazon RDS backup restore checks so we could verify a backup would actually restore, not just that a backup job reported success.</p></article>
-  </div>
-  <p class="cade-back"><a class="text-action" href="../portfolio/#lets-ride">Back to the Let’s Ride case study <span aria-hidden="true">↗</span></a></p>
-</section>
-
 </main><footer class="site-footer"><div class="page-shell footer-layout"><div><strong>Unipheas</strong><span>Brian Phillips · AI engineering &amp; automation</span></div><nav aria-label="Footer navigation"><a href="../index.html#services">Services</a><a href="../ai-for-business.html">AI engineering</a><a href="../approach.html">Fees &amp; approach</a><a href="../portfolio/">Portfolio</a><a href="./" aria-current="page">CADE</a><a href="../about.html">About</a><a href="../mobile-app-development.html">Mobile expertise</a><a href="../engineering-rescue-audit.html">Software audit</a><a href="../contact.html">Contact</a><a href="../Privacy_Policy.html">Privacy</a></nav><p>© 2026 Brian Phillips</p></div></footer><script src="../js/site.js?v=12" defer></script></body></html>
