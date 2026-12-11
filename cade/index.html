@@ -138,9 +138,9 @@
 
 <section class="cade-section cade-tint" id="example" aria-labelledby="example-title">
   <div class="page-shell">
-    <p class="portfolio-eyebrow">05 / Let’s Ride case study</p>
+    <p class="portfolio-eyebrow">05 / Client implementation</p>
     <h2 id="example-title">From an outsourced handoff to owner control</h2>
-    <p class="cade-lead">At Let’s Ride, I took over technical delivery from an outsourced vendor and helped rebuild the mobile app, its backend, and its cloud foundation. I built CADE so the owner could move an idea from a conversation to a tested change, see the result in a simulator, and decide when it was ready to ship. The business could keep developing and operating the system without depending on the previous vendor. This case study covers the delivery workflow and the handoff, not how the product works internally.</p>
+    <p class="cade-lead">For a client with a mobile product, I took over technical delivery from an outsourced vendor and helped rebuild the mobile app, its backend, and its cloud foundation. I built CADE so the owner could move an idea from a conversation to a tested change, see the result in a simulator, and decide when it was ready to ship. The business could keep developing and operating the system without depending on the previous vendor. This case study covers the delivery workflow and the handoff, not how the product works internally.</p>
     <figure class="cade-figure">
       <dl class="cade-layers">
         <div><dt>Mobile experience</dt><dd><strong>React Native and platform simulators</strong><span>The iOS and Android code shared a React Native foundation. Simulator feedback let the product owner see and review a proposed behavior without asking them to read a code diff.</span></dd></div>
@@ -149,7 +149,7 @@
         <div><dt>Cloud and delivery</dt><dd><strong>AWS and Terraform</strong><span>I rebuilt the infrastructure as code and separated staging from production. Staging could deploy automatically; production still required approval.</span></dd></div>
         <div><dt>Data and operations</dt><dd><strong>Amazon RDS, monitoring, and restore checks</strong><span>I added backup-restore verification and post-release checks so the business had a repeatable way to verify recovery and release health.</span></dd></div>
       </dl>
-      <figcaption>Figure 5. Technology used at Let’s Ride and its role in the delivery workflow.</figcaption>
+      <figcaption>Figure 5. Technology used in a client implementation and its role in the delivery workflow.</figcaption>
     </figure>
     <div class="cade-columns">
       <article><h3>Before: the vendor was the path to a change</h3><p>The owner could describe what the app needed, but getting from that request to a release depended on an outside vendor. I treated the ability to keep delivering changes as part of the rebuild, alongside getting the app and backend working.</p></article>
@@ -161,7 +161,7 @@
 <section class="cade-section page-shell" id="walkthrough" aria-labelledby="example-run-title">
   <p class="portfolio-eyebrow">06 / A worked example</p>
   <h2 id="example-run-title">Follow one small bug through the system</h2>
-  <p class="cade-lead">This is a synthetic issue that illustrates the workflow. It isn’t a report of an incident at Let’s Ride. Suppose an app displays a blank screen when the API validly returns an empty list. The expected behavior is an empty-state message, not an error or a loading spinner.</p>
+  <p class="cade-lead">This is a synthetic issue that illustrates the workflow. It isn’t a report of a customer incident. Suppose an app displays a blank screen when the API validly returns an empty list. The expected behavior is an empty-state message, not an error or a loading spinner.</p>
   <figure class="cade-figure">
     <ol class="cade-timeline" role="list">
       <li><strong>Frame the issue.</strong> A Sentry signal or support report leads to a GitHub issue. Record the affected screen and the expected behavior. Use a synthetic empty API response; customer records aren’t needed.</li>
