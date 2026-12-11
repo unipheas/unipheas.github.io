@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>document.documentElement.classList.add("js");</script>
   <title>Continuous Automated Development Environment (CADE) | Unipheas</title>
-  <meta name="description" content="How CADE turns issues into reviewable changes: six diagrams, release safeguards, and an anonymous React Native, Laravel, and AWS implementation example.">
+  <meta name="description" content="How CADE turns issues into reviewable changes: six diagrams, release safeguards, and how I rebuilt the Let’s Ride app and handed control of delivery back to its owner.">
   <meta name="theme-color" content="#f4f1e8">
   <link rel="canonical" href="https://unipheas.github.io/cade/">
   <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
   <link rel="preload" href="../fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:title" content="Continuous Automated Development Environment (CADE) | Unipheas">
-  <meta property="og:description" content="How CADE turns issues into reviewable changes: six diagrams, release safeguards, and an anonymous React Native, Laravel, and AWS implementation example.">
+  <meta property="og:description" content="How CADE turns issues into reviewable changes: six diagrams, release safeguards, and how I rebuilt the Let’s Ride app and handed control of delivery back to its owner.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://unipheas.github.io/cade/">
   <meta property="og:site_name" content="Unipheas">
@@ -35,7 +35,7 @@
     <h1 id="cade-title">Continuous Automated Development Environment</h1>
     <div class="portfolio-intro">
       <p>I coined <strong>CADE</strong> for a system that turns a product request or monitoring alert into a change a person can review, test, and release. It gives a coding agent a bounded task and puts the work through the same checks as any other change.</p>
-      <p>The reference design below explains how I’d put that system together. The anonymous implementation example shows how I connected those ideas to an existing mobile product, its backend, and its cloud infrastructure.</p>
+      <p>The reference design below explains how I’d put that system together. The Let’s Ride case study shows how I used those ideas to help rebuild an app and give the owner control of how it was developed, released, and operated.</p>
     </div>
   </div>
   <nav class="work-index" aria-label="CADE sections">
@@ -43,7 +43,7 @@
     <a href="#architecture">Architecture <span aria-hidden="true">↓</span></a>
     <a href="#decision-path">Decisions &amp; failure <span aria-hidden="true">↓</span></a>
     <a href="#release">Release controls <span aria-hidden="true">↓</span></a>
-    <a href="#example">Implementation <span aria-hidden="true">↓</span></a>
+    <a href="#example">Let’s Ride <span aria-hidden="true">↓</span></a>
     <a href="#walkthrough">Worked example <span aria-hidden="true">↓</span></a>
     <a href="#adoption">Starting small <span aria-hidden="true">↓</span></a>
   </nav>
@@ -130,26 +130,30 @@
 
 <section class="cade-section cade-tint" id="example" aria-labelledby="example-title">
   <div class="page-shell">
-    <p class="portfolio-eyebrow">05 / Implementation example</p>
-    <h2 id="example-title">How I applied it to a mobile platform</h2>
-    <p class="cade-lead">I connected development to the running product across a React Native app, a Laravel API, and AWS. The table below describes the technology and practices used in that implementation. The reference architecture above describes the broader design; it isn’t a claim that every optional component was deployed.</p>
+    <p class="portfolio-eyebrow">05 / Let’s Ride case study</p>
+    <h2 id="example-title">From an outsourced handoff to owner control</h2>
+    <p class="cade-lead">At Let’s Ride, I took over technical delivery from an outsourced vendor and helped rebuild the mobile app, its backend, and its cloud foundation. I built CADE so the owner could move an idea from a conversation to a tested change, see the result in a simulator, and decide when it was ready to ship. The business could keep developing and operating the system without depending on the previous vendor. This case study covers the delivery workflow and the handoff, not how the product works internally.</p>
     <figure class="cade-figure">
       <dl class="cade-layers">
         <div><dt>Mobile experience</dt><dd><strong>React Native and platform simulators</strong><span>The iOS and Android code shared a React Native foundation. Simulator feedback let the product owner see and review a proposed behavior without asking them to read a code diff.</span></dd></div>
-        <div><dt>Application boundary</dt><dd><strong>Laravel API</strong><span>The backend served the mobile app and web clients. Checking the contract between the app and API mattered because the two could release on different schedules.</span></dd></div>
+        <div><dt>App and backend</dt><dd><strong>React Native and Laravel</strong><span>I worked across the app and API, and put checks in the delivery workflow so the team could validate both before a release.</span></dd></div>
         <div><dt>Signal to engineering</dt><dd><strong>Sentry, GitHub, and automated builds</strong><span>Sentry provided incident signals. The workflow connected those signals to investigation and pull requests. GitHub held change history and automated build and test evidence.</span></dd></div>
-        <div><dt>Cloud and delivery</dt><dd><strong>Terraform, ECS on Fargate, CloudFront, and AWS WAF</strong><span>Terraform defined infrastructure as code. ECS on Fargate ran containerized services; CloudFront and AWS WAF supported web delivery and filtering at the edge. Staging could deploy automatically; production still required approval.</span></dd></div>
-        <div><dt>Data and operations</dt><dd><strong>Amazon RDS and restore checks</strong><span>I set up weekly restore verification to test whether an RDS backup could actually be restored. Release smoke tests and monitoring covered application behavior after a rollout.</span></dd></div>
+        <div><dt>Cloud and delivery</dt><dd><strong>AWS and Terraform</strong><span>I rebuilt the infrastructure as code and separated staging from production. Staging could deploy automatically; production still required approval.</span></dd></div>
+        <div><dt>Data and operations</dt><dd><strong>Amazon RDS, monitoring, and restore checks</strong><span>I added backup-restore verification and post-release checks so the business had a repeatable way to verify recovery and release health.</span></dd></div>
       </dl>
-      <figcaption>Figure 5. Technology used in the implementation, grouped by what each layer was responsible for.</figcaption>
+      <figcaption>Figure 5. Technology used at Let’s Ride and its role in the delivery workflow.</figcaption>
     </figure>
+    <div class="cade-columns">
+      <article><h3>Before: the vendor was the path to a change</h3><p>The owner could describe what the app needed, but getting from that request to a release depended on an outside vendor. I treated the ability to keep delivering changes as part of the rebuild, alongside getting the app and backend working.</p></article>
+      <article><h3>After: the owner could direct and verify the work</h3><p>I taught the owner how to describe a change, review it in a simulator, check build and test results, and participate in the release. The handoff left the business in control of the code, tooling, and operating process. It could decide what to change and when to release it, and bring in engineering help on its own terms.</p></article>
+    </div>
   </div>
 </section>
 
 <section class="cade-section page-shell" id="walkthrough" aria-labelledby="example-run-title">
   <p class="portfolio-eyebrow">06 / A worked example</p>
   <h2 id="example-run-title">Follow one small bug through the system</h2>
-  <p class="cade-lead">This is a synthetic issue that illustrates the workflow, not a customer incident. Suppose an app displays a blank screen when the API validly returns an empty list. The expected behavior is an empty-state message, not an error or a loading spinner.</p>
+  <p class="cade-lead">This is a synthetic issue that illustrates the workflow. It isn’t a report of an incident at Let’s Ride. Suppose an app displays a blank screen when the API validly returns an empty list. The expected behavior is an empty-state message, not an error or a loading spinner.</p>
   <figure class="cade-figure">
     <ol class="cade-timeline" role="list">
       <li><strong>Frame the issue.</strong> A Sentry signal or support report leads to a GitHub issue. Record the affected screen and the expected behavior. Use a synthetic empty API response; customer records aren’t needed.</li>
