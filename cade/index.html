@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>document.documentElement.classList.add("js");</script>
   <title>Continuous Automated Development Environment (CADE) | Unipheas</title>
-  <meta name="description" content="Explore Brian Phillips’s CADE workflow, six architecture diagrams, human release safeguards, and the delivery handoff at Let’s Ride.">
+  <meta name="description" content="Six diagrams explain how the Continuous Automated Development Environment turns requests into tested changes, separates review from release, and keeps teams in control.">
   <meta name="theme-color" content="#f4f1e8">
 
   <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
   <link rel="preload" href="../fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:title" content="Continuous Automated Development Environment (CADE) | Unipheas">
-  <meta property="og:description" content="Explore Brian Phillips’s CADE workflow, six architecture diagrams, human release safeguards, and the delivery handoff at Let’s Ride.">
+  <meta property="og:description" content="Six diagrams explain how the Continuous Automated Development Environment turns requests into tested changes, separates review from release, and keeps teams in control.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://unipheas.github.io/cade/">
   <meta property="og:site_name" content="Unipheas">
@@ -27,7 +27,7 @@
 <meta property="og:image:alt" content="Unipheas: Brian Phillips, Fractional CTO and hands-on engineering">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://unipheas.github.io/about.html#brian", "name": "Brian Phillips", "url": "https://unipheas.github.io/about.html", "jobTitle": "Fractional CTO and mobile engineering leader", "sameAs": ["https://github.com/unipheas"]}, {"@type": "Organization", "@id": "https://unipheas.github.io/#unipheas", "name": "Unipheas", "url": "https://unipheas.github.io/", "founder": {"@id": "https://unipheas.github.io/about.html#brian"}}, {"@type": "WebSite", "@id": "https://unipheas.github.io/#website", "name": "Unipheas", "url": "https://unipheas.github.io/", "publisher": {"@id": "https://unipheas.github.io/#unipheas"}}, {"@type": "Article", "@id": "https://unipheas.github.io/cade/#page", "name": "Continuous Automated Development Environment (CADE) | Unipheas", "description": "Explore Brian Phillips’s CADE workflow, six architecture diagrams, human release safeguards, and the delivery handoff at Let’s Ride.", "url": "https://unipheas.github.io/cade/", "isPartOf": {"@id": "https://unipheas.github.io/#website"}, "author": {"@id": "https://unipheas.github.io/about.html#brian"}, "headline": "Continuous Automated Development Environment (CADE) | Unipheas", "mainEntityOfPage": "https://unipheas.github.io/cade/", "publisher": {"@id": "https://unipheas.github.io/#unipheas"}, "image": ["https://unipheas.github.io/img/share/unipheas-preview.png"]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://unipheas.github.io/about.html#brian", "name": "Brian Phillips", "url": "https://unipheas.github.io/about.html", "jobTitle": "Fractional CTO and mobile engineering leader", "sameAs": ["https://github.com/unipheas"]}, {"@type": "Organization", "@id": "https://unipheas.github.io/#unipheas", "name": "Unipheas", "url": "https://unipheas.github.io/", "founder": {"@id": "https://unipheas.github.io/about.html#brian"}}, {"@type": "WebSite", "@id": "https://unipheas.github.io/#website", "name": "Unipheas", "url": "https://unipheas.github.io/", "publisher": {"@id": "https://unipheas.github.io/#unipheas"}}, {"@type": "Article", "@id": "https://unipheas.github.io/cade/#page", "name": "Continuous Automated Development Environment (CADE) | Unipheas", "description": "Six diagrams explain how the Continuous Automated Development Environment turns requests into tested changes, separates review from release, and keeps teams in control.", "url": "https://unipheas.github.io/cade/", "isPartOf": {"@id": "https://unipheas.github.io/#website"}, "author": {"@id": "https://unipheas.github.io/about.html#brian"}, "headline": "Continuous Automated Development Environment (CADE) | Unipheas", "mainEntityOfPage": "https://unipheas.github.io/cade/", "publisher": {"@id": "https://unipheas.github.io/#unipheas"}, "image": ["https://unipheas.github.io/img/share/unipheas-preview.png"]}]}</script>
 <meta name="twitter:image" content="https://unipheas.github.io/img/share/unipheas-preview.png">
 </head>
 <body class="page-cade"><a class="skip-link" href="#main">Skip to main content</a><header class="site-header" data-header>
@@ -43,15 +43,15 @@
     <h1 id="cade-title">Continuous Automated Development Environment</h1>
     <div class="portfolio-intro">
       <p>I coined <strong>CADE</strong> for a system that turns a product request or monitoring alert into a change a person can review, test, and release. It gives a coding agent a bounded task and puts the work through the same checks as any other change.</p>
-      <p>The reference design below explains how I’d put that system together. The Let’s Ride case study shows how I used those ideas to help rebuild an app and give the owner control of how it was developed, released, and operated.</p>
+      <p>Start with the delivery loop, then follow the boundaries: what the worker can touch, what the reviewer needs to see, and who can release the change. The diagrams distinguish the reference design from an implementation and a fictional bug walkthrough.</p>
     </div>
   </div>
-  <div class="page-shell rb-cade-callout"><a class="text-action" href="#example">See the Let’s Ride implementation <span aria-hidden="true">↓</span></a> <a class="text-action" href="../contact.html">Discuss an engineering workflow <span aria-hidden="true">↗</span></a></div><nav class="work-index" aria-label="CADE sections">
+  <div class="page-shell rb-cade-callout"><a class="text-action" href="#workflow">Start with the delivery loop <span aria-hidden="true">↓</span></a> <a class="text-action" href="../contact.html">Discuss an engineering workflow <span aria-hidden="true">↗</span></a></div><nav class="work-index" aria-label="CADE sections">
     <a href="#workflow">Delivery loop <span aria-hidden="true">↓</span></a>
     <a href="#architecture">Architecture <span aria-hidden="true">↓</span></a>
     <a href="#decision-path">Decisions &amp; failure <span aria-hidden="true">↓</span></a>
     <a href="#release">Release controls <span aria-hidden="true">↓</span></a>
-    <a href="#example">Let’s Ride <span aria-hidden="true">↓</span></a>
+    <a href="#example">Client example <span aria-hidden="true">↓</span></a>
     <a href="#walkthrough">Worked example <span aria-hidden="true">↓</span></a>
     <a href="#adoption">Starting small <span aria-hidden="true">↓</span></a>
   </nav>

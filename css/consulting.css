@@ -49,3 +49,8 @@
  .rb-hero h1{font-size:clamp(3.1rem,5vw,4.65rem)}
  .rb-with-aside h1{font-size:clamp(2.9rem,4.85vw,4.4rem);text-wrap:wrap}
 }
+
+.rb-case-detail{margin-top:22px;border-block:1px solid var(--rule)}
+.rb-case-detail>summary{cursor:pointer;padding:14px 0;font-weight:700;color:var(--blue-dark)}
+.rb-case-detail>summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.rb-case-detail .release-path{margin-bottom:22px}

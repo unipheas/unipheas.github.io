@@ -1,15 +1,15 @@
 # Unipheas — Brian Phillips
 
-> Hands-on fractional CTO and software engineering for product teams: vendor transitions, mobile delivery, cloud platforms, and supervised AI-assisted engineering.
+> Hands-on fractional CTO and software engineering for product teams: technical decisions, mobile delivery, cloud platforms, and supervised AI-assisted engineering.
 
-Brian works directly with founders and engineering leaders. Client work, employment, independent products and open-source contributions are identified separately. The sample audit finding is fictional. The CADE worked incident is synthetic; the implementation and owner handoff are described separately.
+Brian works directly with founders and engineering leaders. Client work, employment, independent products and open-source contributions are identified separately. The sample audit finding is fictional. The CADE page distinguishes the reference design from a real client handoff and a synthetic incident.
 
 ## Engagements
 - Engineering Rescue Audit: $12,500 fixed for agreed scope, planned over 2–3 weeks once access is ready.
 - General consulting: $350/hour. Implementation and ongoing partnership ranges are planning figures; see the engagement page.
 
 ## Public pages
-- [Fractional CTO & Hands-On Software Engineering](https://unipheas.github.io/): Brian Phillips helps product teams take over vendor-built software, improve mobile and cloud delivery, and adopt AI-assisted engineering with human release control.
+- [Fractional CTO & Hands-On Software Engineering](https://unipheas.github.io/): Hands-on fractional CTO and engineering consulting for product teams. Decide what to build, get a mobile release out, or put AI to work with human review.
 - [Hands-On Fractional CTO for Product Teams](https://unipheas.github.io/fractional-cto.html): Fractional CTO consulting from Brian Phillips: vendor transitions, mobile and cloud architecture, engineering leadership, delivery risk, and handoff.
 - [About Brian Phillips](https://unipheas.github.io/about.html): Meet Brian Phillips, a hands-on fractional CTO and mobile development manager with 15+ years across apps, backend systems, cloud infrastructure, and release engineering.
 - [Contact Brian Phillips](https://unipheas.github.io/contact.html): Email Brian Phillips about fractional CTO work, a software audit, mobile release engineering, or AI-assisted development. Work directly with Brian.
@@ -18,8 +18,8 @@ Brian works directly with founders and engineering leaders. Client work, employm
 - [Engineering Rescue Audit](https://unipheas.github.io/engineering-rescue-audit.html): A $12,500 software audit for vendor transitions, stalled releases, and architecture decisions. Get evidence-backed findings and a prioritized 90-day plan.
 - [Consulting Engagements & Fees](https://unipheas.github.io/approach.html): Compare Unipheas engagements: a $12,500 Engineering Rescue Audit, implementation projects, fractional CTO support, and $350 hourly consulting.
 - [Sample Engineering Audit Finding: Vendor Handoff](https://unipheas.github.io/sample-assessment.html): A fictional software audit finding showing evidence, delivery risk, recommendations, and how to verify a successful mobile app handoff.
-- [Engineering Portfolio & Case Studies](https://unipheas.github.io/portfolio/): Selected client, employment, independent, and open-source work by Brian Phillips, including Let’s Ride, Tommy’s Car Wash Systems, SidePulse, and MAVSDK.
-- [Continuous Automated Development Environment (CADE)](https://unipheas.github.io/cade/): Explore Brian Phillips’s CADE workflow, six architecture diagrams, human release safeguards, and the delivery handoff at Let’s Ride.
+- [Engineering Portfolio & Case Studies](https://unipheas.github.io/portfolio/): Explore Brian Phillips’s work in mobile engineering, platform delivery, developer tools, and open source. See his role, what changed, and the evidence for each project.
+- [Continuous Automated Development Environment (CADE)](https://unipheas.github.io/cade/): Six diagrams explain how the Continuous Automated Development Environment turns requests into tested changes, separates review from release, and keeps teams in control.
 - [Website and App Privacy Policy](https://unipheas.github.io/Privacy_Policy.html): How the Unipheas website and covered apps handle technical request data, email inquiries, and application privacy.
 
 Contact: brian.phillips@unipheas.com.
