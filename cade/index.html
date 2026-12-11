@@ -13,7 +13,7 @@
   <link rel="preload" href="../fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:title" content="Continuous Automated Development Environment (CADE) | Unipheas">
   <meta property="og:description" content="Six diagrams explain how the Continuous Automated Development Environment turns requests into tested changes, separates review from release, and keeps teams in control.">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="article">
   <meta property="og:url" content="https://unipheas.github.io/cade/">
   <meta property="og:site_name" content="Unipheas">
   <meta name="twitter:card" content="summary_large_image">
@@ -21,14 +21,17 @@
   <link rel="stylesheet" href="../css/style.css?v=17">
   <link rel="stylesheet" href="../css/portfolio.css?v=2">
   <link rel="stylesheet" href="../css/cade.css?v=2">
-<link rel="stylesheet" href="../css/consulting.css?v=1">
+<link rel="stylesheet" href="../css/consulting.css?v=2">
 <link rel="canonical" href="https://unipheas.github.io/cade/">
-<meta property="og:image" content="https://unipheas.github.io/img/share/unipheas-preview.png">
-<meta property="og:image:alt" content="Unipheas: Brian Phillips, Fractional CTO and hands-on engineering">
+<meta property="og:image" content="https://unipheas.github.io/img/share/cade-preview.png">
+<meta property="og:image:alt" content="Continuous Automated Development Environment. Intake, implement, verify, review, release.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://unipheas.github.io/about.html#brian", "name": "Brian Phillips", "url": "https://unipheas.github.io/about.html", "jobTitle": "Fractional CTO and mobile engineering leader", "sameAs": ["https://github.com/unipheas"]}, {"@type": "Organization", "@id": "https://unipheas.github.io/#unipheas", "name": "Unipheas", "url": "https://unipheas.github.io/", "founder": {"@id": "https://unipheas.github.io/about.html#brian"}}, {"@type": "WebSite", "@id": "https://unipheas.github.io/#website", "name": "Unipheas", "url": "https://unipheas.github.io/", "publisher": {"@id": "https://unipheas.github.io/#unipheas"}}, {"@type": "Article", "@id": "https://unipheas.github.io/cade/#page", "name": "Continuous Automated Development Environment (CADE) | Unipheas", "description": "Six diagrams explain how the Continuous Automated Development Environment turns requests into tested changes, separates review from release, and keeps teams in control.", "url": "https://unipheas.github.io/cade/", "isPartOf": {"@id": "https://unipheas.github.io/#website"}, "author": {"@id": "https://unipheas.github.io/about.html#brian"}, "headline": "Continuous Automated Development Environment (CADE) | Unipheas", "mainEntityOfPage": "https://unipheas.github.io/cade/", "publisher": {"@id": "https://unipheas.github.io/#unipheas"}, "image": ["https://unipheas.github.io/img/share/unipheas-preview.png"]}]}</script>
-<meta name="twitter:image" content="https://unipheas.github.io/img/share/unipheas-preview.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://unipheas.github.io/about.html#brian", "name": "Brian Phillips", "url": "https://unipheas.github.io/about.html", "jobTitle": "Fractional CTO and mobile engineering leader", "sameAs": ["https://github.com/unipheas"]}, {"@type": "Organization", "@id": "https://unipheas.github.io/#unipheas", "name": "Unipheas", "url": "https://unipheas.github.io/", "founder": {"@id": "https://unipheas.github.io/about.html#brian"}}, {"@type": "WebSite", "@id": "https://unipheas.github.io/#website", "name": "Unipheas", "url": "https://unipheas.github.io/", "publisher": {"@id": "https://unipheas.github.io/#unipheas"}}, {"@type": "Article", "@id": "https://unipheas.github.io/cade/#page", "name": "Continuous Automated Development Environment (CADE) | Unipheas", "description": "Six diagrams explain how the Continuous Automated Development Environment turns requests into tested changes, separates review from release, and keeps teams in control.", "url": "https://unipheas.github.io/cade/", "isPartOf": {"@id": "https://unipheas.github.io/#website"}, "author": {"@id": "https://unipheas.github.io/about.html#brian"}, "headline": "Continuous Automated Development Environment (CADE) | Unipheas", "mainEntityOfPage": "https://unipheas.github.io/cade/", "publisher": {"@id": "https://unipheas.github.io/#unipheas"}, "image": ["https://unipheas.github.io/img/share/cade-preview.png"]}]}</script>
+<meta name="twitter:image" content="https://unipheas.github.io/img/share/cade-preview.png">
+<meta name="twitter:title" content="Continuous Automated Development Environment (CADE) | Unipheas">
+<meta name="twitter:description" content="Six diagrams explain how the Continuous Automated Development Environment turns requests into tested changes, separates review from release, and keeps teams in control.">
+<meta name="twitter:image:alt" content="Continuous Automated Development Environment. Intake, implement, verify, review, release.">
 </head>
 <body class="page-cade"><a class="skip-link" href="#main">Skip to main content</a><header class="site-header" data-header>
     <div class="nav-shell">
@@ -138,9 +141,9 @@
 
 <section class="cade-section cade-tint" id="example" aria-labelledby="example-title">
   <div class="page-shell">
-    <p class="portfolio-eyebrow">05 / Client implementation</p>
-    <h2 id="example-title">From an outsourced handoff to owner control</h2>
-    <p class="cade-lead">For a client with a mobile product, I took over technical delivery from an outsourced vendor and helped rebuild the mobile app, its backend, and its cloud foundation. I built CADE so the owner could move an idea from a conversation to a tested change, see the result in a simulator, and decide when it was ready to ship. The business could keep developing and operating the system without depending on the previous vendor. This case study covers the delivery workflow and the handoff, not how the product works internally.</p>
+    <p class="portfolio-eyebrow">05 / Implementation boundaries</p>
+    <h2 id="example-title">Where the delivery system meets the product</h2>
+    <p class="cade-lead">A delivery system spans several boundaries: app and API, engineering and operations, and staging and production. In a mobile implementation I built, the boundaries below determined what to test, who needed to review it, and where a failing check stopped the release.</p>
     <figure class="cade-figure">
       <dl class="cade-layers">
         <div><dt>Mobile experience</dt><dd><strong>React Native and platform simulators</strong><span>The iOS and Android code shared a React Native foundation. Simulator feedback let the product owner see and review a proposed behavior without asking them to read a code diff.</span></dd></div>
@@ -151,10 +154,7 @@
       </dl>
       <figcaption>Figure 5. Technology used in a client implementation and its role in the delivery workflow.</figcaption>
     </figure>
-    <div class="cade-columns">
-      <article><h3>Before: the vendor was the path to a change</h3><p>The owner could describe what the app needed, but getting from that request to a release depended on an outside vendor. I treated the ability to keep delivering changes as part of the rebuild, alongside getting the app and backend working.</p></article>
-      <article><h3>After: the owner could direct and verify the work</h3><p>I taught the owner how to describe a change, review it in a simulator, check build and test results, and participate in the release. The handoff left the business in control of the code, tooling, and operating process. It could decide what to change and when to release it, and bring in engineering help on its own terms.</p></article>
-    </div>
+    <p class="cade-back"><a href="../portfolio/">Portfolio case studies show the client and owner handoff in context.</a></p>
   </div>
 </section>
 

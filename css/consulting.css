@@ -54,3 +54,8 @@
 .rb-case-detail>summary{cursor:pointer;padding:14px 0;font-weight:700;color:var(--blue-dark)}
 .rb-case-detail>summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .rb-case-detail .release-path{margin-bottom:22px}
+
+/* Plain outcomes, separate from the navigation-like proof cards. */
+.rb-brief .rb-outputs li{padding:12px 0}
+.rb-brief .rb-outputs li:last-child{padding-bottom:0}
+.rb-close .rb-actions{margin-top:0}
